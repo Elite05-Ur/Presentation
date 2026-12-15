@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Part 2 - Fetch, Decode &amp; Registers/ALU</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@500;700&family=Syne:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-next="part3.html" data-name="Abdul Rahman">
+<canvas id="sky"></canvas><div class="neb"><i></i><i></i><i></i></div>
+
+<section class="pg">
+  <p class="tag fx">Part 02</p>
+  <h1 class="fx">Fetch, Decode &amp; <span class="g">Registers / ALU</span></h1>
+  <p class="who fx">Moueen Udin</p>
+</section>
+
+<section class="pg">
+  <h2 class="fx">One instruction's <span class="g">journey</span></h2>
+  <svg class="diag fx" viewBox="0 0 800 380">
+    <path class="wave" id="w1" d="M130 100 C90 150 170 220 130 270"/>
+    <path class="wave" id="w2" d="M200 305 C280 320 280 220 330 200"/>
+    <path class="wave" id="w3" d="M480 175 C530 140 570 210 620 175"/>
+    <path class="wave" id="w4" d="M690 230 C650 330 450 330 405 230"/>
+    <g class="node" id="n-pc"><rect x="60" y="30" width="140" height="70" rx="20"/><text x="130" y="73">PC</text></g>
+    <g class="node" id="n-mem"><rect x="60" y="270" width="140" height="70" rx="20"/><text x="130" y="313">Memory</text></g>
+    <g class="node" id="n-reg"><rect x="330" y="150" width="150" height="80" rx="20"/><text x="405" y="197">Registers</text></g>
+    <g class="node" id="n-alu"><rect x="620" y="150" width="140" height="80" rx="20"/><text x="690" y="197">ALU</text></g>
+  </svg>
+  <p class="stgtxt fx" id="stg">Press Run to watch one instruction travel</p>
+  <div class="row fx"><button class="btn pri" id="run">Run</button></div>
+</section>
+
+<section class="pg">
+  <h2 class="fx">Registers feed the <span class="g">ALU</span></h2>
+  <div class="alurow fx">
+    <div class="reg glass" id="r-eax"><small>%eax</small><b>3</b></div>
+    <span class="op">+</span>
+    <div class="reg glass" id="r-ebx"><small>%ebx</small><b>4</b></div>
+    <svg width="100" height="40" viewBox="0 0 100 40"><path class="wave hot" d="M2 20 C20 0 35 40 50 20 S80 0 94 20"/><path class="head" d="M86 12 L96 20 L86 28"/></svg>
+    <div class="reg alu glass" id="alu"><small>ALU</small><b>?</b></div>
+  </div>
+  <div class="row fx"><button class="btn pri" id="addbtn">Run addl %ebx, %eax</button></div>
+</section>
+
+<script src="app.js"></script><script src="parts.js"></script>
+</body>
+</html>

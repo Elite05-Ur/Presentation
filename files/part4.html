@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Part 4 - Sequential Y86 &amp; Live Trace</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@500;700&family=Syne:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-next="index.html" data-name="Home">
+<canvas id="sky"></canvas><div class="neb"><i></i><i></i><i></i></div>
+
+<section class="pg">
+  <p class="tag fx">Part 04</p>
+  <h1 class="fx">Sequential Y86 &amp; <span class="g">Live Trace</span></h1>
+  <p class="who fx">Ashir Muneer</p>
+</section>
+
+<section class="pg">
+  <h2 class="fx">Watch the processor <span class="g">run</span></h2>
+  <div class="stages fx" id="stg"><span>Fetch</span><span>Decode</span><span>Execute</span><span>Memory</span><span>Write-back</span></div>
+  <div class="simgrid fx">
+    <ul class="prog glass" id="prog">
+      <li><em>0x000</em>irmovl $3, %eax</li>
+      <li><em>0x006</em>irmovl $4, %ebx</li>
+      <li><em>0x00c</em>addl %ebx, %eax</li>
+      <li><em>0x00e</em>halt</li>
+    </ul>
+    <div class="sidebox">
+      <div class="regs">
+        <div class="reg glass" id="g-eax"><small>%eax</small><b id="v-eax">0</b></div>
+        <div class="reg glass" id="g-ecx"><small>%ecx</small><b id="v-ecx">0</b></div>
+        <div class="reg glass" id="g-edx"><small>%edx</small><b id="v-edx">0</b></div>
+        <div class="reg glass" id="g-ebx"><small>%ebx</small><b id="v-ebx">0</b></div>
+      </div>
+      <div class="flags glass">PC <b id="pc">0x000</b> ZF <b id="v-ZF">0</b> SF <b id="v-SF">0</b> OF <b id="v-OF">0</b> STAT <b id="stat">AOK</b></div>
+    </div>
+  </div>
+  <div class="row fx">
+    <button class="btn pri" id="stepb">Step</button>
+    <button class="btn" id="playb">Play</button>
+    <button class="btn" id="resetb">Reset</button>
+  </div>
+</section>
+
+<section class="pg">
+  <h1 class="fx">Thank <span class="g">You</span></h1>
+  <p class="who fx">Omaan Jallane · Moueen Udin · Abdul Rahman · Ashir Muneer</p>
+</section>
+
+<script src="app.js"></script><script src="parts.js"></script>
+</body>
+</html>

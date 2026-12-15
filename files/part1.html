@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Part 1 - Assembly &amp; Machine Code</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@500;700&family=Syne:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-next="part2.html" data-name="Moueen Udin">
+<canvas id="sky"></canvas><div class="neb"><i></i><i></i><i></i></div>
+
+<section class="pg">
+  <p class="tag fx">Part 01</p>
+  <h1 class="fx">Assembly &amp; <span class="g">Machine Code</span></h1>
+  <p class="who fx">Omaan Jallane</p>
+</section>
+
+<section class="pg">
+  <h2 class="fx">From code to <span class="g">bytes</span></h2>
+  <div class="pipe fx">
+    <div class="stage-box glass"><small>C code</small>sum = 3 + 4;</div>
+    <svg width="100" height="40" viewBox="0 0 100 40"><path class="wave" d="M2 20 C20 0 35 40 50 20 S80 0 94 20"/><path class="head" d="M86 12 L96 20 L86 28"/></svg>
+    <div class="stage-box glass"><small>Assembly</small>irmovl $3, %eax<br>irmovl $4, %ebx<br>addl %ebx, %eax</div>
+    <svg width="100" height="40" viewBox="0 0 100 40"><path class="wave" d="M2 20 C20 0 35 40 50 20 S80 0 94 20"/><path class="head" d="M86 12 L96 20 L86 28"/></svg>
+    <div class="stage-box glass"><small>Machine code</small>30 f0 03 00 00 00<br>30 f3 04 00 00 00<br>60 30</div>
+  </div>
+  <div class="row fx"><button class="btn pri" id="translate">Translate</button></div>
+</section>
+
+<section class="pg">
+  <h2 class="fx">One instruction, <span class="g">six bytes</span></h2>
+  <p class="fx who">irmovl $3, %eax</p>
+  <div class="bytes fx">
+    <span style="--k:#8b5cff" data-m="30 = opcode: move an immediate value into a register">30</span>
+    <span style="--k:#22a6d3" data-m="f0 = F means no source register, 0 means destination %eax">f0</span>
+    <span style="--k:#ff4fd8" data-m="03 00 00 00 = the constant 3, stored little-endian">03</span>
+    <span style="--k:#ff4fd8" data-m="03 00 00 00 = the constant 3, stored little-endian">00</span>
+    <span style="--k:#ff4fd8" data-m="03 00 00 00 = the constant 3, stored little-endian">00</span>
+    <span style="--k:#ff4fd8" data-m="03 00 00 00 = the constant 3, stored little-endian">00</span>
+  </div>
+  <p id="bmsg" class="fx">Hover or click a byte</p>
+</section>
+
+<script src="app.js"></script><script src="parts.js"></script>
+</body>
+</html>
