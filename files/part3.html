@@ -11,22 +11,52 @@
 
 <section class="pg">
   <p class="tag fx">Part 03</p>
-  <h1 class="fx">Call Stack &amp; <span class="g">Memory Frames</span></h1>
+  <h1 class="fx type">Call Stack &amp; <span class="g">Memory Frames</span></h1>
   <p class="who fx">Abdul Rahman</p>
 </section>
 
 <section class="pg">
-  <h2 class="fx">Every call pushes a <span class="g">frame</span></h2>
-  <div class="stackwrap fx">
-    <div class="stack" id="stack"></div>
-    <div class="glass"><small>stack pointer</small><div class="esp g" id="esp">0x100</div></div>
-  </div>
-  <div class="row fx">
-    <button class="btn pri" id="call">Call function</button>
-    <button class="btn" id="ret">Return</button>
-  </div>
+  <h2 class="fx type">Where does everything <span class="g">live?</span></h2>
+  <div class="chips col fx" id="mmap"></div>
+  <p class="msg fx">Hover or click a region</p>
 </section>
 
-<script src="app.js"></script><script src="parts.js"></script>
+<section class="pg">
+  <h2 class="fx type">Push and pop, <span class="g">4 bytes at a time</span></h2>
+  <div class="stackwrap fx">
+    <div class="stack" id="sv"></div>
+    <div class="glass"><small>%esp</small><div class="esp g" id="esp1">0x100</div></div>
+  </div>
+  <div class="row fx"><button class="btn pri" id="push">pushl</button><button class="btn" id="pop">popl</button></div>
+</section>
+
+<section class="pg">
+  <h2 class="fx type">Every call pushes a <span class="g">frame</span></h2>
+  <div class="stackwrap fx">
+    <div class="stack" id="stack"></div>
+    <div class="glass"><small>%esp</small><div class="esp g" id="esp">0x100</div></div>
+  </div>
+  <div class="row fx"><button class="btn pri" id="call">Call function</button><button class="btn" id="ret">Return</button></div>
+</section>
+
+<section class="pg">
+  <h2 class="fx type">Inside <span class="g">one frame</span></h2>
+  <div class="chips col fx" id="anat"></div>
+  <p class="msg fx">Hover or click a slot</p>
+</section>
+
+<section class="pg">
+  <h2 class="fx type">Walkthrough: <span class="g">sum(3, 4)</span></h2>
+  <div class="simgrid fx">
+    <ul class="prog glass" id="wk">
+      <li>pushl $4</li><li>pushl $3</li><li>call sum</li><li>pushl %ebp</li><li>rrmovl %esp, %ebp</li><li>popl %ebp</li><li>ret</li>
+    </ul>
+    <div class="stack" id="wsv"></div>
+  </div>
+  <div class="row fx"><button class="btn pri" id="wnext">Next step</button><button class="btn" id="wrst">Reset</button></div>
+  <p class="msg fx"></p>
+</section>
+
+<script src="./app.js"></script><script src="./parts.js"></script>
 </body>
 </html>

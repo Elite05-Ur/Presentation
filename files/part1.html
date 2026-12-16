@@ -11,12 +11,18 @@
 
 <section class="pg">
   <p class="tag fx">Part 01</p>
-  <h1 class="fx">Assembly &amp; <span class="g">Machine Code</span></h1>
+  <h1 class="fx type">Assembly &amp; <span class="g">Machine Code</span></h1>
   <p class="who fx">Omaan Jallane</p>
 </section>
 
 <section class="pg">
-  <h2 class="fx">From code to <span class="g">bytes</span></h2>
+  <h2 class="fx type">Four layers between <span class="g">you</span> and the electrons</h2>
+  <div class="chips col fx" id="ladder"></div>
+  <p class="msg fx">Click a layer</p>
+</section>
+
+<section class="pg">
+  <h2 class="fx type">From code to <span class="g">bytes</span></h2>
   <div class="pipe fx">
     <div class="stage-box glass"><small>C code</small>sum = 3 + 4;</div>
     <svg width="100" height="40" viewBox="0 0 100 40"><path class="wave" d="M2 20 C20 0 35 40 50 20 S80 0 94 20"/><path class="head" d="M86 12 L96 20 L86 28"/></svg>
@@ -25,22 +31,51 @@
     <div class="stage-box glass"><small>Machine code</small>30 f0 03 00 00 00<br>30 f3 04 00 00 00<br>60 30</div>
   </div>
   <div class="row fx"><button class="btn pri" id="translate">Translate</button></div>
+  <p class="msg fx"></p>
 </section>
 
 <section class="pg">
-  <h2 class="fx">One instruction, <span class="g">six bytes</span></h2>
-  <p class="fx who">irmovl $3, %eax</p>
-  <div class="bytes fx">
-    <span style="--k:#8b5cff" data-m="30 = opcode: move an immediate value into a register">30</span>
-    <span style="--k:#22a6d3" data-m="f0 = F means no source register, 0 means destination %eax">f0</span>
-    <span style="--k:#ff4fd8" data-m="03 00 00 00 = the constant 3, stored little-endian">03</span>
-    <span style="--k:#ff4fd8" data-m="03 00 00 00 = the constant 3, stored little-endian">00</span>
-    <span style="--k:#ff4fd8" data-m="03 00 00 00 = the constant 3, stored little-endian">00</span>
-    <span style="--k:#ff4fd8" data-m="03 00 00 00 = the constant 3, stored little-endian">00</span>
-  </div>
-  <p id="bmsg" class="fx">Hover or click a byte</p>
+  <h2 class="fx type">Eight registers, <span class="g">one ID each</span></h2>
+  <div class="chips fx" id="regs"></div>
+  <p class="msg fx">Hover or click a register</p>
 </section>
 
-<script src="app.js"></script><script src="parts.js"></script>
+<section class="pg">
+  <h2 class="fx type">The first byte is the <span class="g">opcode</span></h2>
+  <div class="chips fx" id="ops"></div>
+  <p class="msg fx">Hover or click an instruction</p>
+</section>
+
+<section class="pg">
+  <h2 class="fx type">One instruction, <span class="g">six bytes</span></h2>
+  <p class="who fx">irmovl $3, %eax</p>
+  <div class="bytes fx">
+    <span style="--k:#8b5cff" data-m="30 = opcode. Move an immediate value into a register.">30</span>
+    <span style="--k:#22a6d3" data-m="f0 = F means no source register, 0 means the destination is %eax.">f0</span>
+    <span style="--k:#ff4fd8" data-m="03 00 00 00 = the constant 3, stored in little-endian order.">03</span>
+    <span style="--k:#ff4fd8" data-m="03 00 00 00 = the constant 3, stored in little-endian order.">00</span>
+    <span style="--k:#ff4fd8" data-m="03 00 00 00 = the constant 3, stored in little-endian order.">00</span>
+    <span style="--k:#ff4fd8" data-m="03 00 00 00 = the constant 3, stored in little-endian order.">00</span>
+  </div>
+  <p class="msg fx">Hover or click a byte</p>
+</section>
+
+<section class="pg">
+  <h2 class="fx type">Little-endian: <span class="g">last byte first</span></h2>
+  <div class="alurow fx">
+    <div class="reg bob glass"><small>value</small><b>0x12345678</b></div>
+    <svg width="100" height="40" viewBox="0 0 100 40"><path class="wave hot" d="M2 20 C20 0 35 40 50 20 S80 0 94 20"/><path class="head" d="M86 12 L96 20 L86 28"/></svg>
+    <div class="regs" id="mem">
+      <div class="reg glass"><small>0x100</small><b>--</b></div>
+      <div class="reg glass"><small>0x101</small><b>--</b></div>
+      <div class="reg glass"><small>0x102</small><b>--</b></div>
+      <div class="reg glass"><small>0x103</small><b>--</b></div>
+    </div>
+  </div>
+  <div class="row fx"><button class="btn pri" id="store">Store in memory</button></div>
+  <p class="msg fx"></p>
+</section>
+
+<script src="./app.js"></script><script src="./app.js"></script>
 </body>
 </html>

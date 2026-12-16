@@ -11,13 +11,13 @@
 
 <section class="pg">
   <p class="tag fx">Part 02</p>
-  <h1 class="fx">Fetch, Decode &amp; <span class="g">Registers / ALU</span></h1>
+  <h1 class="fx type">Fetch, Decode &amp; <span class="g">Registers / ALU</span></h1>
   <p class="who fx">Moueen Udin</p>
 </section>
 
 <section class="pg">
-  <h2 class="fx">One instruction's <span class="g">journey</span></h2>
-  <svg class="diag fx" viewBox="0 0 800 380">
+  <h2 class="fx type">One instruction's <span class="g">journey</span></h2>
+  <svg class="diag bob fx" viewBox="0 0 800 380">
     <path class="wave" id="w1" d="M130 100 C90 150 170 220 130 270"/>
     <path class="wave" id="w2" d="M200 305 C280 320 280 220 330 200"/>
     <path class="wave" id="w3" d="M480 175 C530 140 570 210 620 175"/>
@@ -32,17 +32,58 @@
 </section>
 
 <section class="pg">
-  <h2 class="fx">Registers feed the <span class="g">ALU</span></h2>
-  <div class="alurow fx">
-    <div class="reg glass" id="r-eax"><small>%eax</small><b>3</b></div>
-    <span class="op">+</span>
-    <div class="reg glass" id="r-ebx"><small>%ebx</small><b>4</b></div>
-    <svg width="100" height="40" viewBox="0 0 100 40"><path class="wave hot" d="M2 20 C20 0 35 40 50 20 S80 0 94 20"/><path class="head" d="M86 12 L96 20 L86 28"/></svg>
-    <div class="reg alu glass" id="alu"><small>ALU</small><b>?</b></div>
+  <h2 class="fx type">Fetch: <span class="g">read the bytes at PC</span></h2>
+  <div class="bytes fx" id="fbytes">
+    <span style="--k:#8b5cff">30</span><span style="--k:#22a6d3">f0</span><span style="--k:#ff4fd8">03</span><span style="--k:#ff4fd8">00</span><span style="--k:#ff4fd8">00</span><span style="--k:#ff4fd8">00</span>
   </div>
-  <div class="row fx"><button class="btn pri" id="addbtn">Run addl %ebx, %eax</button></div>
+  <div class="row fx"><button class="btn pri" id="fetchb">Fetch at PC = 0x000</button></div>
+  <p class="msg fx"></p>
 </section>
 
-<script src="app.js"></script><script src="parts.js"></script>
+<section class="pg">
+  <h2 class="fx type">Decode: <span class="g">pick the operands</span></h2>
+  <p class="who fx">addl %ebx, %eax  =  60 30   (rA = 3, rB = 0)</p>
+  <div class="regs fx">
+    <div class="reg glass" id="d-eax"><small>%eax</small><b>3</b></div>
+    <div class="reg glass" id="d-ecx"><small>%ecx</small><b>0</b></div>
+    <div class="reg glass" id="d-edx"><small>%edx</small><b>0</b></div>
+    <div class="reg glass" id="d-ebx"><small>%ebx</small><b>4</b></div>
+  </div>
+  <div class="regs fx">
+    <div class="reg glass" id="d-a"><small>valA</small><b>?</b></div>
+    <div class="reg glass" id="d-b"><small>valB</small><b>?</b></div>
+  </div>
+  <div class="row fx"><button class="btn pri" id="decb">Decode</button></div>
+  <p class="msg fx"></p>
+</section>
+
+<section class="pg">
+  <h2 class="fx type">The <span class="g">ALU</span> computes and sets flags</h2>
+  <div class="alurow fx">
+    <label class="reg glass"><small>valB</small><input id="ib" type="number" value="5"></label>
+    <span class="op" id="opc">+</span>
+    <label class="reg glass"><small>valA</small><input id="ia" type="number" value="3"></label>
+    <svg width="100" height="40" viewBox="0 0 100 40"><path class="wave hot" d="M2 20 C20 0 35 40 50 20 S80 0 94 20"/><path class="head" d="M86 12 L96 20 L86 28"/></svg>
+    <div class="reg bob glass" id="res"><small>valE</small><b>8</b></div>
+  </div>
+  <div class="row fx">
+    <button class="btn on" data-op="add">add</button><button class="btn" data-op="sub">sub</button><button class="btn" data-op="and">and</button><button class="btn" data-op="xor">xor</button>
+  </div>
+  <div class="flags glass fx">ZF <b id="fz">0</b> SF <b id="fs">0</b> OF <b id="fo">0</b></div>
+</section>
+
+<section class="pg">
+  <h2 class="fx type">Then the <span class="g">PC</span> moves on</h2>
+  <div class="track fx" id="track">
+    <div class="reg glass"><small>0x000</small><b>irmovl</b></div>
+    <div class="reg glass"><small>0x006</small><b>irmovl</b></div>
+    <div class="reg glass"><small>0x00c</small><b>addl</b></div>
+    <div class="reg glass"><small>0x00e</small><b>halt</b></div>
+  </div>
+  <div class="row fx"><button class="btn pri" id="nextpc">Next instruction</button><button class="btn" id="jmp">Jump back (jXX)</button></div>
+  <p class="msg fx"></p>
+</section>
+
+<script src="./app.js"></script><script src="./parts.js"></script>
 </body>
 </html>
