@@ -19,8 +19,6 @@
       lab();
     };
   }
-
-  /* typing helpers (also used by parts.js) */
   window.typeText = (el, str, sp = 16) => {
     const t = (el._t = Symbol());
     let i = 0;
@@ -74,8 +72,12 @@
           (parseFloat(e.style.getPropertyValue("--d")) || 0) * 1000 + 300,
         ),
       );
-
-  /* galaxy */
+  const SPEED = 0.12;
+  const home = D.body.classList.contains("home");
+  let warp = home ? 45 : 1;
+  window.kick = (v) => {
+    warp = Math.max(warp, v);
+  };
   const cv = D.getElementById("sky"),
     x = cv.getContext("2d");
   let W,
@@ -99,10 +101,33 @@
     my = e.clientY / H - 0.5;
   });
   (function f() {
+    warp = Math.max(1, warp * 0.972);
     x.clearRect(0, 0, W, H);
-    x.fillStyle = getComputedStyle(R).getPropertyValue("--star").trim();
+    x.fillStyle = x.strokeStyle = getComputedStyle(R)
+      .getPropertyValue("--star")
+      .trim();
+    const wp = warp > 1.15;
     for (const s of S) {
-      s.y += s.z * 0.12;
+      if (wp) {
+        const dx = s.x - W / 2,
+          dy = s.y - H / 2,
+          k = 0.0025 * (warp - 1) * s.z,
+          ox = s.x,
+          oy = s.y;
+        s.x += dx * k;
+        s.y += dy * k;
+        if (s.x < 0 || s.x > W || s.y < 0 || s.y > H) {
+          s.x = W / 2 + (Math.random() - 0.5) * W * 0.15;
+          s.y = H / 2 + (Math.random() - 0.5) * H * 0.15;
+        }
+        x.globalAlpha = 0.5 + s.z * 0.5;
+        x.lineWidth = s.z * 1.8;
+        x.beginPath();
+        x.moveTo(ox - dx * k * 3, oy - dy * k * 3);
+        x.lineTo(s.x, s.y);
+        x.stroke();
+      }
+      s.y += s.z * SPEED;
       if (s.y > H) s.y = 0;
       x.globalAlpha = 0.3 + s.z * 0.7;
       x.beginPath();
@@ -111,21 +136,35 @@
     }
     requestAnimationFrame(f);
   })();
-
-  /* staggered fades */
   const delays = (el, base) =>
     el
       .querySelectorAll(".fx")
       .forEach((n, i) => n.style.setProperty("--d", base + i * 0.13 + "s"));
   const pgs = [...D.querySelectorAll(".pg")];
+
+  /* self-check: shows a red bar if style.css or parts.js is missing / old */
+  addEventListener("load", () => {
+    const miss = [];
+    if (!getComputedStyle(R).getPropertyValue("--c1").trim())
+      miss.push("style.css");
+    if (pgs.length && !window.__parts) miss.push("parts.js");
+    if (miss.length) {
+      const b = D.createElement("div");
+      b.style.cssText =
+        "position:fixed;top:0;left:0;right:0;z-index:99;background:#b00020;color:#fff;padding:10px;font:600 14px sans-serif;text-align:center";
+      b.textContent =
+        "Missing or wrong file: " +
+        miss.join(", ") +
+        ". Keep every file in one folder with the exact name, then press Ctrl+F5.";
+      D.body.append(b);
+    }
+  });
   if (!pgs.length) {
-    delays(D.body, 1.3);
+    delays(D.body, 2.1);
     D.body.classList.add("in");
     typeAll(D.body);
     return;
   }
-
-  /* pager */
   const B = D.body.dataset,
     n = pgs.length;
   let i = 0,
