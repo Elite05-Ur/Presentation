@@ -66,11 +66,11 @@ window.__parts = 1;
       [
         "%eax",
         "ID 0",
-        "General purpose. Function results are returned in %eax.",
+        "Accumulator. Used for arithmetic operations.",
       ],
-      ["%ecx", "ID 1", "General purpose register, often used as a counter."],
-      ["%edx", "ID 2", "General purpose register, often used for data."],
-      ["%ebx", "ID 3", "General purpose register, saved by the callee."],
+      ["%ecx", "ID 1", "General purpose register, often used for counters."],
+      ["%edx", "ID 2", "General Data register, Used for Temp. Data in some operations."],
+      ["%ebx", "ID 3", "General purpose register, Used for Other values"],
       [
         "%esp",
         "ID 4",
@@ -81,8 +81,8 @@ window.__parts = 1;
         "ID 5",
         "Frame pointer. It marks the base of the current stack frame.",
       ],
-      ["%esi", "ID 6", "General purpose register, the source index."],
-      ["%edi", "ID 7", "General purpose register, the destination index."],
+      ["%esi", "ID 6", "Source Index,  used for string and memory array copying."],
+      ["%edi", "ID 7", "Destination Index, Point the Destination."],
       [
         "none",
         "ID F",
